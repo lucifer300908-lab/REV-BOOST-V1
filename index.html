@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REV BOOST</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter, sans-serif}
+body{
+background:linear-gradient(135deg,#0f0c29,#1a1a40,#24243e);
+color:white;
+overflow-x:hidden;
+scroll-behavior:smooth;
+}
+.section{padding:80px 20px;text-align:center}
+h1{font-size:42px;margin-bottom:15px}
+h2{font-size:28px;margin-bottom:20px}
+.sub{opacity:0.8;margin-bottom:30px}
+
+.glass{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:30px;
+max-width:600px;
+margin:40px auto;
+box-shadow:0 0 60px rgba(0,255,255,0.1);
+}
+
+button{
+padding:14px 20px;
+border:none;
+border-radius:15px;
+background:linear-gradient(90deg,#00f5ff,#7b2ff7);
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+transition: all 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(0,245,255,0.5);
+}
+
+select,input{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:none;
+border-radius:12px;
+background:rgba(255,255,255,0.15);
+color:white;
+outline: none;
+}
+
+select option {
+    background: #1a1a40;
+    color: white;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.stats{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.stat{
+font-size:26px;
+font-weight:bold;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+max-width:1000px;
+margin:40px auto;
+padding:0 20px;
+}
+
+.feature{
+background:rgba(255,255,255,0.06);
+padding:20px;
+border-radius:18px;
+transition: transform 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.1);
+}
+
+.review{
+margin-top:30px;
+font-style:italic;
+opacity:0.85;
+}
+
+.toast{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#111;
+padding:12px 18px;
+border-radius:12px;
+display:none;
+z-index: 999;
+}
+
+.footer{
+padding:40px 20px;
+opacity:0.5;
+font-size:14px;
+text-align:center;
+}
+
+/* Style untuk kolom username/link */
+.input-group {
+    margin: 20px 0;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #00f5ff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.platform-hint {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 5px;
+}
+
+/* Animasi loading */
+.loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: #00f5ff;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="section">
+<h1>REV BOOST</h1>
+<div class="sub">BY REV-SCRIPT</div>
+<button onclick="document.getElementById('dashboard').scrollIntoView()">Launch Dashboard</button>
+
+<div class="stats">
+<div class="stat" id="users">0+</div>
+<div class="stat" id="orders">0+</div>
+<div class="stat">⭐ 4.9/5 Trusted</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Why REV BOOST?</h2>
+<div class="features">
+<div class="feature">⚡ very soft</div>
+<div class="feature">📈 Advanced Engagement Simulation</div>
+<div class="feature">🔒 Secure Routing System</div>
+<div class="feature">🎯 Premium Creator Infrastructure</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Member Feedback</h2>
+<div class="review" id="review">“Growth meningkat drastis dalam 5 hari.”</div>
+</div>
+
+<div id="dashboard" class="glass">
+<h2>I WANT TO BUY</h2>
+
+<!-- ========================================= -->
+<!-- INI DIA KOLOM INPUT USERNAME/LINK YANG REV MINTA -->
+<!-- ========================================= -->
+<div class="input-group">
+    <label>🔗 USERNAME / LINK</label>
+    <input type="text" id="targetLink" placeholder="Contoh: @username atau https://tiktok.com/@user" value="">
+    <div class="platform-hint" id="platformHint">Masukkan username atau link akun yang mau di boost</div>
+</div>
+
+<select id="platform">
+<option value="">Pilih Platform</option>
+<option value="TikTok">TikTok</option>
+<option value="Instagram">Instagram</option>
+<option value="YouTube">YouTube</option>
+</select>
+
+<select id="service">
+    <option value="">Pilih Layanan</option>
+</select>
+
+<input type="number" id="amount" placeholder="Jumlah" min="1">
+
+<div id="total" style="margin: 15px 0; font-weight: bold; color: #00f5ff;"></div>
+
+<button onclick="processOrder()" id="orderBtn">ORDER NOW</button>
+
+<!-- Status message -->
+<div id="orderStatus" style="margin-top: 15px; font-size: 14px;"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="footer">
+© 2026 REV BOOST — BY REV-SCRIPT
+</div>
+
+<script>
+const prices={
+TikTok:{Followers:15,Likes:3,Views:3},
+Instagram:{Followers:18,Likes:5,Views:3},
+YouTube:{Subscribers:630,Views:10}
+};
+
+let platform=document.getElementById("platform");
+let service=document.getElementById("service");
+let amount=document.getElementById("amount");
+let total=document.getElementById("total");
+let toast=document.getElementById("toast");
+let targetLink=document.getElementById("targetLink");
+let platformHint=document.getElementById("platformHint");
+let orderStatus=document.getElementById("orderStatus");
+
+// Update service options based on platform
+platform.onchange=()=>{
+    service.innerHTML="<option value=''>Pilih Layanan</option>";
+    if(prices[platform.value]){
+        Object.keys(prices[platform.value]).forEach(x=>{
+            let o=document.createElement("option");
+            o.value=x;
+            o.textContent=x + " (Rp " + prices[platform.value][x] + "/unit)";
+            service.appendChild(o);
+        });
+        
+        // Update hint for username/link based on platform
+        let hints = {
+            TikTok: "Contoh: @username atau https://tiktok.com/@username",
+            Instagram: "Contoh: @username atau https://instagram.com/username",
+            YouTube: "Contoh: @channel atau https://youtube.com/@channel"
+        };
+        platformHint.textContent = hints[platform.value] || "Masukkan username atau link akun target";
+    }
+};
+
+amount.oninput=calc;
+service.onchange=calc;
+
+function calc(){
+    if(platform.value && service.value && amount.value && amount.value > 0){
+        let t = prices[platform.value][service.value] * amount.value;
+        total.innerHTML = "💰 Estimated Cost: Rp " + t.toLocaleString('id-ID');
+    } else {
+        total.innerHTML = "";
+    }
+}
+
+function validateTargetLink() {
+    let link = targetLink.value.trim();
+    if (!link) {
+        orderStatus.innerHTML = "❌ Masukkan username/link target!";
+        orderStatus.style.color = "#ff6b6b";
+        return false;
+    }
+    
+    // Basic validation based on platform
+    if (platform.value) {
+        let isValid = false;
+        switch(platform.value) {
+            case "TikTok":
+                isValid = link.includes("tiktok.com") || link.startsWith("@");
+                break;
+            case "Instagram":
+                isValid = link.includes("instagram.com") || link.startsWith("@");
+                break;
+            case "YouTube":
+                isValid = link.includes("youtube.com") || link.includes("youtu.be") || link.startsWith("@");
+                break;
+            default:
+                isValid = true;
+        }
+        
+        if (!isValid) {
+            orderStatus.innerHTML = "⚠️ Format link tidak sesuai dengan platform yang dipilih!";
+            orderStatus.style.color = "#ffa500";
+            return false;
+        }
+    }
+    
+    orderStatus.innerHTML = "✅ Link valid!";
+    orderStatus.style.color = "#00ff88";
+    return true;
+}
+
+targetLink.oninput = validateTargetLink;
+
+function processOrder(){
+    // Validasi semua field
+    if(!platform.value) {
+        alert("Pilih platform terlebih dahulu!");
+        return;
+    }
+    if(!service.value) {
+        alert("Pilih layanan!");
+        return;
+    }
+    if(!amount.value || amount.value < 1) {
+        alert("Masukkan jumlah yang valid!");
+        return;
+    }
+    if(!targetLink.value.trim()) {
+        alert("Masukkan username/link target!");
+        targetLink.focus();
+        return;
+    }
+    
+    let t = prices[platform.value][service.value] * amount.value;
+    
+    // Tampilkan loading di button
+    let btn = document.getElementById("orderBtn");
+    let originalText = btn.innerHTML;
+    btn.innerHTML = '<span class="loading"></span> Processing...';
+    btn.disabled = true;
+    
+    // Show toast
+    toast.style.display = "block";
+    toast.innerText = "⏳ Memproses order...";
+    
+    setTimeout(() => {
+        toast.style.display = "none";
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+        
+        // =========================================
+        // DATA YANG TERKIRIM (TERMASUK USERNAME/LINK)
+        // =========================================
+        sendWA(
+            platform.value,
+            service.value,
+            amount.value,
+            t,
+            targetLink.value.trim()  // ← INI DIA USERNAME/LINK NYA!
+        );
+    }, 1500);
+}
+
+function sendWA(platform, service, amount, total, targetLink){
+    let message = 
+`Halo Admin REV-BOOST,
+
+Saya ingin order:
+
+🔗 TARGET : ${targetLink}
+📱 PLATFORM : ${platform}
+🎯 LAYANAN : ${service}
+📊 JUMLAH : ${amount} unit
+💰 TOTAL : Rp ${total.toLocaleString('id-ID')}
+
+Mohon diproses segera.`;
+
+    let url = "https://wa.me/6283166870780?text=" + encodeURIComponent(message);
+    window.open(url, "_blank");
+    
+    // Log ke console (untuk debugging)
+    console.log("🎯 ORDER DATA:", {
+        target: targetLink,
+        platform: platform,
+        service: service,
+        amount: amount,
+        total: total
+    });
+}
+
+// Animasi statistik
+let u=1200,o=5400;
+setInterval(()=>{
+u+=Math.floor(Math.random()*5);
+o+=Math.floor(Math.random()*10);
+document.getElementById("users").innerText=u+"+ Creators";
+document.getElementById("orders").innerText=o+"+ Orders";
+},2000);
+
+// Rotating reviews
+const reviews=[
+"Growth meningkat drastis dalam 5 hari.",
+"System-nya terasa premium & stabil.",
+"Engagement naik tanpa drop.",
+"Service cepat dan responsif.",
+"Target aman & soft banget!"
+];
+let i=0;
+setInterval(()=>{
+i=(i+1)%reviews.length;
+document.getElementById("review").innerText="“"+reviews[i]+"”";
+},4000);
+
+// Auto-fill contoh untuk testing (opsional)
+window.onload = function() {
+    // Bisa diisi default atau kosong aja
+    console.log("🚀 REV BOOST READY!");
+};
+</script>
+
+</body>
+</html>
